@@ -36,7 +36,18 @@ namespace Program
         /// </summary>
         public void Add(T item)
         {
-            throw new NotImplementedException("implement me");
+            if (head == null)
+            {
+                head = new Node(item);
+                return;
+            }
+            var current = head;
+            while (current.Next != null)
+            {
+                current = current.Next;
+            }
+
+            current.Next = new Node(item);
         }
 
         /// <summary>
@@ -46,7 +57,31 @@ namespace Program
         /// </summary>
         public bool Remove(T item)
         {
-            throw new NotImplementedException("implement me");
+            var current = head;
+            if (current == null)
+            {
+                return false;
+            }
+            if (EqualityComparer<T>.Default.Equals(current.Value, item))
+            {
+                head = current.Next;
+                return true;
+            }
+
+            var prev = head;
+            while (current.Next != null)
+            {
+                current = current.Next;
+                if (EqualityComparer<T>.Default.Equals(current.Value, item))
+                {
+                    prev.Next = current.Next;
+                    return true;
+                }
+
+                prev = current;
+            }
+
+            return false;
         }
 
         /// <summary>
@@ -56,7 +91,18 @@ namespace Program
         /// </summary>
         public T Get(int index)
         {
-            throw new NotImplementedException("implement me");
+            if (index >= Count() || index < 0)
+            {
+                throw new ArgumentOutOfRangeException();
+            }
+
+            Node? current = head;
+            for (int i = 0; i < index; i++)
+            {
+                current = current.Next;
+            }
+
+            return current.Value;
         }
 
         /// <summary>
@@ -66,7 +112,15 @@ namespace Program
         /// </summary>
         public int Count()
         {
-            throw new NotImplementedException("implement me");
+            int count = 0;
+            Node? current = head;
+            while (current != null)
+            {
+                current = current.Next;
+                count++;
+            }
+
+            return count;
         }
 
         /// <summary>
@@ -75,7 +129,7 @@ namespace Program
         /// </summary>
         public void Clear()
         {
-            throw new NotImplementedException("implement me");
+            head = null;
         }
     }
 }
